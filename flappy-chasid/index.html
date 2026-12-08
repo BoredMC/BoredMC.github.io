@@ -61,7 +61,9 @@ function load(){
   try{games=+localStorage.getItem('fc2_games')||0}catch(e){}
   loadBest();
 }
-function loadBest(){try{best=+localStorage.getItem('fc2_best_'+MODES[modeIdx].id)||0}catch(e){best=0}}
+function loadBest(){try{best=+localStorage.getItem('fc2_best_'+MODES[modeIdx].id)||0;
+  if(!best&&MODES[modeIdx].id==='yeshivish'){best=+localStorage.getItem('fc_best')||0;if(best)save('fc2_best_yeshivish',best);}
+}catch(e){best=0}}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 load();
 
