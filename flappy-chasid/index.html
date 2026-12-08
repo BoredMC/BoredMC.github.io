@@ -398,7 +398,7 @@ function drawAchPanel(){
   ctx.fillStyle='#141414';ctx.font='bold 24px Georgia, serif';ctx.textAlign='center';
   ctx.fillText('זכויות',W/2,py+36);
   ctx.fillRect(px+16,py+46,pw-32,2);
-  var y=py+72;
+  var y=py+64;
   for(var i=0;i<ACH.length;i++){var a=ACH[i],un=!!ach[a.id];
     ctx.globalAlpha=un?1:.45;
     ctx.fillStyle=un?'#f2c94c':'#999';ctx.beginPath();ctx.arc(px+30,y-6,9,0,7);ctx.fill();
@@ -407,7 +407,7 @@ function drawAchPanel(){
     ctx.fillText(a.he,px+48,y);
     ctx.font='11px Georgia, serif';ctx.fillStyle='#5a4a30';
     ctx.fillText(a.en,px+48,y+14);
-    ctx.textAlign='center';ctx.globalAlpha=1;y+=40;
+    ctx.textAlign='center';ctx.globalAlpha=1;y+=37;
   }
   ctx.fillStyle='#5a4a30';ctx.font='12px Georgia, serif';ctx.textAlign='center';
   ctx.fillText('tap to close',W/2,py+ph-14);
@@ -429,6 +429,7 @@ function loop(ts){
 }
 requestAnimationFrame(function(ts){last=ts;loop(ts);});
 window.__fc={flap:flap,tapAt:handleTap,setMode:function(i){if(state==='ready'){modeIdx=i;loadBest();}},
+  get birdY(){return bird.y},get gap(){for(var i=0;i<pipes.length;i++){if(pipes[i].x+PW>bird.x-30)return{top:pipes[i].top,gap:GAP,x:pipes[i].x};}return null},
   get state(){return state},get score(){return score},get mode(){return MODES[modeIdx].id},
   get speed(){return curSpeed()},get ach(){return Object.keys(ach)},get games(){return games}};
 })();
