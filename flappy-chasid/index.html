@@ -116,16 +116,16 @@ function spawn(){
   if(Math.random()<0.45)coins.push({x:x+PW/2+95,y:top+GAP/2+(Math.random()-.5)*50,taken:false});
 }
 function flap(){
-  if(state==='ready'&&!achOpen){state='play';reset();}
   if(state==='play'){bird.v=FLAP;bird.flap=10;beep(520,.08,'triangle');}
   else if(state==='over'&&dead>25){state='ready';reset();}
 }
 // ---- tap routing ----
-var modeBtns=[],achBtn=null,achClose=null,PANEL={};
+var modeBtns=[],playBtn=null,achBtn=null,achClose=null,PANEL={};
 function layout(){
   modeBtns=[];var bw=Math.min(W-70,330),bx=W/2-bw/2;
-  for(var i=0;i<MODES.length;i++)modeBtns.push({x:bx,y:256+i*58,w:bw,h:52});
-  achBtn={x:W/2-90,y:438,w:180,h:36};
+  for(var i=0;i<MODES.length;i++)modeBtns.push({x:bx,y:226+i*54,w:bw,h:48});
+  playBtn={x:W/2-105,y:389,w:210,h:46};
+  achBtn={x:W/2-90,y:445,w:180,h:36};
   var pw=Math.min(W-30,340);
   PANEL={x:W/2-pw/2,y:44,w:pw,h:H-GROUND-30};
   achClose={x:PANEL.x+PANEL.w-34,y:PANEL.y+6,w:28,h:28};
@@ -140,7 +140,8 @@ function handleTap(lx,ly){
         if(modeIdx!==i){modeIdx=i;loadBest();beep(760,.07,'sine');}
         return;
       }}
-    flap();return;
+    if(playBtn&&inR(playBtn,lx,ly)){state='play';reset();beep(520,.08,'triangle');return;}
+    return;
   }
   flap();
 }
@@ -551,7 +552,7 @@ function drawUI(){
     var bw2=Math.min(W-80,300);
     scroll(W/2-bw2/2,70,bw2,96);
     ctx.fillStyle='#5a1f1f';ctx.font='900 38px '+FONT;ctx.textAlign='center';ctx.fillText('פלאפי חסיד!',W/2,122);
-    ctx.font='bold 15px '+FONT;ctx.fillStyle='#7a5a30';ctx.fillText('Flappy Chasid · טאפ צו שפילן',W/2,148);
+    ctx.font='bold 15px '+FONT;ctx.fillStyle='#7a5a30';ctx.fillText('Flappy Chasid · אויסקלייב א מצב, דריק Play',W/2,148);
     for(var i=0;i<MODES.length;i++){var b=modeBtns[i],sel=i===modeIdx;
       ctx.fillStyle='rgba(60,30,30,.3)';ctx.fillRect(b.x+3,b.y+3,b.w,b.h);
       ctx.fillStyle=sel?'#f3e6c4':'rgba(236,226,200,.72)';ctx.fillRect(b.x,b.y,b.w,b.h);
@@ -561,6 +562,9 @@ function drawUI(){
       ctx.fillText(MODES[i].he,b.x+b.w/2,b.y+25);
       ctx.font='11px '+FONT;ctx.fillText(MODES[i].en,b.x+b.w/2,b.y+43);
     }
+    ctx.fillStyle='#8a5a2b';ctx.fillRect(playBtn.x,playBtn.y,playBtn.w,playBtn.h);
+    ctx.strokeStyle='#4a2c12';ctx.lineWidth=3;ctx.strokeRect(playBtn.x,playBtn.y,playBtn.w,playBtn.h);
+    ctx.fillStyle='#fbefd0';ctx.font='900 21px '+FONT;ctx.textAlign='center';ctx.fillText('שפילן  ·  PLAY',playBtn.x+playBtn.w/2,playBtn.y+30);
     txt('רעקארד: '+best,W/2,H-GROUND-16,20,'#fff',null,'bold');
     ctx.fillStyle='#8a5a2b';ctx.fillRect(achBtn.x,achBtn.y,achBtn.w,achBtn.h);
     ctx.strokeStyle='#4a2c12';ctx.lineWidth=2.5;ctx.strokeRect(achBtn.x,achBtn.y,achBtn.w,achBtn.h);
