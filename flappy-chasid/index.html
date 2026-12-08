@@ -33,8 +33,8 @@ addEventListener('resize',resize);resize();
 
 var GROUND=118,PW=64,GRAV=0.42,FLAP=-7.1;
 var MODES=[
- {id:'yeshivish',he:'יִשיביש',en:'Yeshivish · the classic seder',base:2.1,ramp:.05,cap:3.7,wob:0,gap:168},
- {id:'farbrengen',he:'פֿאַרברענגען',en:'Farbrengen · starts hot, gets hotter',base:3.0,ramp:.10,cap:5.2,wob:0,gap:158},
+ {id:'yeshivish',he:'ישיביש',en:'Yeshivish · the classic seder',base:2.1,ramp:.05,cap:3.7,wob:0,gap:168},
+ {id:'farbrengen',he:'פארברענגען',en:'Farbrengen · starts hot, gets hotter',base:3.0,ramp:.10,cap:5.2,wob:0,gap:158},
  {id:'cholent',he:'טשאָלענט',en:'Cholent · the pillars bob',base:2.3,ramp:.06,cap:4.0,wob:26,gap:168}
 ];
 var ACH=[
@@ -107,8 +107,8 @@ function flap(){
 var modeBtns=[],achBtn=null;
 function layout(){
   modeBtns=[];var bw=Math.min(W-70,330),bx=W/2-bw/2;
-  for(var i=0;i<MODES.length;i++)modeBtns.push({x:bx,y:282+i*64,w:bw,h:54});
-  achBtn={x:W/2-70,y:H-GROUND-118,w:140,h:36};
+  for(var i=0;i<MODES.length;i++)modeBtns.push({x:bx,y:250+i*62,w:bw,h:52});
+  achBtn={x:W/2-70,y:440,w:140,h:34};
 }
 function handleTap(lx,ly){
   if(state==='ready'){
@@ -168,7 +168,7 @@ function update(){
     if(bird.y+bird.r>H-GROUND){bird.y=H-GROUND-bird.r;die();}
     if(bird.y-bird.r<-40){bird.y=-40+bird.r;bird.v=0;}
     bgx+=spd*.3;
-  }else if(state==='ready'){bird.y=H/2+Math.sin(t/12)*8;bgx+=.4;}
+  }else if(state==='ready'){bird.y=205+Math.sin(t/12)*8;bgx+=.4;}
   else if(state==='over'){dead++;bird.v+=GRAV;bird.y=Math.min(bird.y+bird.v,H-GROUND-bird.r);}
   if(toast){toast.life--;if(toast.life<=0)toast=null;}
   if(shake>0)shake--;
@@ -364,8 +364,7 @@ function drawUI(){
       ctx.fillText(MODES[i].he,b.x+b.w/2,b.y+24);
       ctx.font='11px Georgia, serif';ctx.fillText(MODES[i].en,b.x+b.w/2,b.y+42);
     }
-    txt('טאַפּ צו שפּילן',W/2,H-GROUND-142,20,'#fff');
-    txt('רעקארד: '+best,W/2,H-GROUND-152+26,14,'#ffe9a8');
+    txt('טאפ צו שפילן · רעקארד: '+best,W/2,H-GROUND-18,18,'#fff');
     // achievements button
     ctx.fillStyle='rgba(243,230,200,.55)';rr(achBtn.x,achBtn.y,achBtn.w,achBtn.h,18);ctx.fill();
     ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;rr(achBtn.x,achBtn.y,achBtn.w,achBtn.h,18);ctx.stroke();
