@@ -1,0 +1,4 @@
+SBL Hebrew font (c) Tiro Typeworks, for the Society of Biblical Literature. Unmodified file from https://www.sbl-site.org/Fonts/SBL_Hbrw.ttf
+End user license terms (see https://www.sbl-site.org/resources/fonts/): free of charge for all non-commercial purposes; may be redistributed
+free of charge if unmodified with all copyright and trademark notices intact and accompanied by this license; may not be sold; may be embedded
+in non-commercial electronic documents including web pages; the embedding bit must not be changed. All other rights reserved by Tiro Typeworks.
